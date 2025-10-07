@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	<link rel="stylesheet" href="/css/style2.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <title>users</title>
+    <style>
+         body{
+            background: #fff;
+     
+      
+        }
+        .go-btn{
+        background-color: red; 
+        border-radius: 5px; 
+        border: none;
+        
+         padding: 9px 10px;  
+        font-size: 14px; 
+        cursor: pointer; 
+ }
+ .co-btn{
+        background-color: #2218d6; 
+        border-radius: 5px; 
+        border: none;
+        /* padding: 9px 10px;  */
+        font-size: 14px; 
+        cursor: pointer; 
+ }
+ .go-btn:hover{
+  background-color: rgb(145, 0, 0);
+ }
+ .back{
+  float: right;
+  margin-right: 5%;
+   background-color: #2218d6; 
+   border-radius: 5px; 
+  border: none;
+    color: #fff;
+   font-size: 14px; 
+   cursor: pointer;
+   height: 40px;
+   width: 80px;
+ }
+ .back:hover{
+  background-color: blue;
+ }
+ 
+    </style>
+    </head>
+    <body>
+
+      <% if (deleteuserfield) {%>
+        <script>
+          window.onload = function(){
+          alert("User Data Deleted!");
+    
+          if(window.history.replaceState){
+            const url = window.location.href.split('?')[0];
+            window.history.replaceState({}, document.title, url);
+          }
+          }
+        </script> 
+        <% } else if (edituser) {%>
+          <script>
+            window.onload = function(){
+            alert("User Data Edited!");
+      
+            if(window.history.replaceState){
+              const url = window.location.href.split('?')[0];
+              window.history.replaceState({}, document.title, url);
+            }
+            }
+          </script> 
+          <% } %>
+
+     <div class="container mt-5" >
+    <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="font-weight: bold;">Login User Details</h2>
+    <div>
+      <a href="http://localhost:3000/admLogin/647040c126e2691024495eb2#packages">
+          <button class="back">Back</button>
+          </a>
+   </div>
+   </div>
+   <div class="table-responsive">
+    <table class="table table-striped  table-bordered align-middle shadow-sm bg-white">
+      <thead class="table-dark">
+        <tr>
+          <th>User ID</th>
+          <th>User Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="userDetails">
+        <!-- Dynamically populate this section using JavaScript -->
+        <% if(details!=null) { %>
+          <% details.forEach(function(item){ %>
+          <tr>
+            
+              <td><%= item._id %></td>
+              <td><%= item.name %></td>
+              <td><%= item.email %></td>
+              <td><%= item.phone %></td>
+              
+              <td><a href="/user/delete/<%= item._id %>"><button type="button" class="btn btn-danger go-btn">delete</button></a></td>
+            
+          </tr>
+          <% }) %>
+          <% } %>
+  </table>
+    
+
+      </tbody>
+    </table>
+  </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    </body>
+    </html>

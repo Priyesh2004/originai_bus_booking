@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Tourist Bus Booking Agency</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	<link rel="stylesheet" href="/css/style2.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+</head>
+<body>
+  <% if (success) {%>
+    <script>
+      window.onload = function(){
+      alert("Booking Successfully ");
+
+      if(window.history.replaceState){
+        const url = window.location.href.split('?')[0];
+        window.history.replaceState({}, document.title, url);
+      }
+      }
+    </script> 
+    <% } %>
+    <%  if (feedback) {%>
+      <script>
+        window.onload = function(){
+        alert(" feedback Send");
+  
+        if(window.history.replaceState){
+          const url = window.location.href.split('?')[0];
+          window.history.replaceState({}, document.title, url);
+        }
+        }
+      </script> 
+      <% } %>
+	<section class="hero">
+        <div class="overlay">
+            <nav class="navbar">
+                <img class="logo" src="/css/images/logo.jfif">
+                <p class="logoname">TRAVEL</p>
+                <% if(details!=null) { %>
+                   
+                   <ul>
+                       <li><a href="#home">Home</a></li>
+                       <li><a href="#about-us">About</a></li>
+                       <li><a href="#packages">Packages</a></li>
+                       <li><a href="/contact_us/<%= details.phone %>">Add Feedback</a></li>
+                     
+                       <a href="/mypage/<%= details.phone %>" class="btn btn-primary btn-lg" id="login-button" style="font-size: 15px;border-radius: 100%;">A</a>
+                       
+                   </ul>
+                   
+                       <% } %>
+           </nav>
+        </div>
+
+        
+		<div class="container" id="home">
+			<div class="row" style="justify-content: center;">
+				<div class="contents">
+					<h1 class="slide-right">Explore The World With Us</h1>
+					<p class="slide-right">Book your dream bus tour today and experience the journey of a lifetime.</p>
+					<a href="/bus_booking/<%= details.phone %>" class="btn btn-lg">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+    
+    <section class="features">
+      <div class="features-text" >
+       <h1 class="slide-right">More Than 25 Years We <br>
+           Provide <span>Bus Charter</span>  <br>
+           Service For You</h1>
+
+           <p class="slide-right">With over 25 years of trusted experience, we specialize in delivering safe, comfortable, and reliable bus charter services for every occasion. Whether it’s corporate events, school trips, weddings, or group tours, we’re committed to making your journey smooth and memorable. Your satisfaction is our destination.</p>
+           <div style="height: 400px;">
+           <ul class="feature-list">
+               <li class="slide-right"><span>&#10122</span>Brilient Client Service</li>
+               <li class="slide-right"><span>&#10123</span>User Experience</li>
+               <li class="slide-right"><span>&#10124</span>24/7 Support</li>
+               <li class="slide-right"><span>&#10125</span>Big Data & Analytics</li>
+               <li class="slide-right"><span>&#10126</span>Free Consultations</li>
+               <li class="slide-right"><span>&#10127</span>Quick Tips and Advice</li>
+           </ul>
+           </div>
+      </div>
+
+      <div class="features-img">
+       <img class="experience-backgound" src="/css/images/buses/bus.jpg" alt="Background">
+       <img class="experience-overlay" src="/css/images/buses/passanger.jpg" alt="Overlay">
+    <div class="experience-box">
+       <div class="icon"><img src="/css/images/icons/experience.png"></div>
+       <div class="text">
+         <div class="years" >25 <span>+</span></div>
+         <div class="label">Years Experience</div>
+       </div>
+     </div>
+   </div>
+      </div>
+   </section>
+
+    <section  class="parts" id="packages">
+        <h2 class="package-heading">Popular Packages</h2>
+        <div class="card-container">
+            <div class="card animated-card">
+                <div class="image">
+                    <img src="/css/images/agra/thaj mahal.jpg" alt="Agra">
+                </div>
+                <div class="title">Agra</div>
+                <div class="des">
+                    <a href="/package1/<%=details.phone%>" >
+                        <button>Read More</button>
+                    </a>
+                </div>
+            </div>
+       
+                <div class="card animated-card">
+                    <div class="image">
+                        <img src="/css/images/kerala/Alappey.jpg" alt="Kerala">
+                    </div>
+                    <div class="title">Kerala</div>
+                    <div class="des">           
+                            <a href="/package2/<%=details.phone%>">
+                            <button>Read More</button>
+                        </a>
+                    </div>
+                </div>
+            
+                    <div class="card animated-card">
+                        <div class="image">
+                            <img src="/css/images/ooty/ooty.jpg" alt="Ooty">
+                        </div>
+                        <div class="title">Ooty</div>
+                        <div class="des">
+                            <a href="/package3/<%=details.phone%>">
+                                <button>Read More</button>
+                            </a>
+                        </div>
+                    </div>
+                        <div class="card animated-card">
+                            <div class="image">
+                                <img src="/css/images/manali/manali.jpg" alt="Manali">
+                            </div>
+                            <div class="title">Manali</div>
+                            <div class="des">
+                                <a href="/package4/<%= details.phone%>">
+                                    <button>Read More</button>
+                                </a>
+                            </div>
+                        </div>
+                           
+            <div class="card animated-card">
+            <div class="image">
+                <img src="/css/images/coorg/raja-s-seat.jpg" alt="Coorg">
+            </div>
+            <div class="title">Coorg</div>
+               <div class="des">
+                    <a href="/package5/<%= details.phone%>"> 
+                        <button>Read More</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="parts1">
+        <div class="cont">
+            <p> Book your favourite bus</p>
+            <a href="/bus_booking/<%= details.phone %>">
+            <button class="btn_1">Book Now</button>
+            </a>
+        </div>
+    </section>
+
+
+    <section class="boxx">
+      
+       
+      <h2>  What our customers are saying</h2>
+    <!-- Swiper container -->
+<div class="swiper mySwiper">
+<div class="swiper-wrapper">
+  
+  <div class="swiper-slide">
+    <div class="review-box">
+      <p>The tourist bus was clean, comfortable, and well-maintained. The guide was friendly and informative, making the trip enjoyable and hassle-free. Great way to explore the city! And it was a wonderful experience.</p>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <div class="profile">
+        <img src="/css/images/buses/avatar.jpg" alt="Audrey" />
+        <div>
+          <strong>Audrey Stevenson</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="swiper-slide">
+    <div class="review-box">
+      <p>I had a great time on my bus tour with this agency. The itinerary was well-planned and the accommodations were excellent. I would definitely travel with them again. Everything rand smoothly from start to finish.</p>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <div class="profile">
+        <img src="/css/images/buses/avatar3.avif" alt="Bennett" />
+        <div>
+          <strong>Bennett Miller</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="swiper-slide">
+    <div class="review-box">
+      <p>I had an amazing experience with this bus booking agency. The buses were clean and comfortable, and the driver was friendly and professional. I would definitely book with them again . </p>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <div class="profile">
+        <img src="/css/images/buses/avatar2.jpg" alt="Laura" />
+        <div>
+          <strong>Laura Ferguson</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="swiper-slide">
+    <div class="review-box">
+      <p>I highly recommend this bus booking agency to anyone looking for a comfortable and convenient way to explore new destinations. The staff is friendly and knowledgeable, and the buses are top-notch.</p>
+      <div class="stars">⭐⭐⭐⭐</div>
+      <div class="profile">
+        <img src="/css/images/buses/avatar4.jpg" alt="John" />
+        <div>
+          <strong>Sofia </strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+  </section>
+    
+    <section class="about-highlight" id="about-us">
+        <div class="about-container">
+          <div class="about-image">
+            <img src="/css/images/buses/about.jpg" alt="Bus Tour" />
+          </div>
+          <div class="about-content">
+            <div style="margin: 30px;">
+            <h4 class="highlight-text">Why Choose Us</h4>
+            <h2 class="slide-right">We Are Experts In <span class="orange">Bus Charter Service</span> Company Since 1999</h2>
+            <p class="slide-right">
+              We’re here to make your journey smooth, safe, and stress-free. Whether it’s a group trip, a special event, or a daily commute, you can count on us to deliver a comfortable and enjoyable travel experienc every mile of the way.
+            </p>
+            </div>
+            <div class="about-stats">
+                <div class="stat">
+                    <i class="fa fa-bus"></i>
+                    <h3><span class="count" data-count="25">0</span><span class="plus">+</span>
+                    </h3>
+                    <p>Buses Ready</p>
+                  </div>
+                  <div class="stat">
+                    <i class="fa fa-smile"></i>
+                    <h3 >
+                      <span class="count" data-count="3412">0</span><span class="plus">+</span>
+                    </h3>
+                    <p>Satisfied Customers</p>
+                  </div>
+                  <div class="stat">
+                    <i class="fa fa-check-circle"></i>
+                    <h3><span class="count" data-count="3824">0</span><span class="plus">+</span>
+                  </h3>
+                    <p>Bookings Done</p>
+                  </div>
+                  <div class="stat">
+                    <i class="fa fa-users"></i>
+                          <h3><span class="count" data-count="60">0</span><span class="plus">+</span>
+                          </h3>
+                    <p>Professional Team</p>
+                  </div>
+            </div>
+          </div>
+        </div>
+      </section>
+     
+      <section style="padding: 50px;">
+        <h3 style="text-align: center; padding-bottom: 15px; font-weight: bold;"> Our Buses</h3>
+        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 30px;">
+          
+          
+          <!-- Bus Image 1 -->
+          <div class="mybuses" >
+            <img class="bus_images" src="/css/images/buses/bus3.jpg" alt="Setra Bus" >
+          </div>
+      
+          <!-- Bus Image 2 -->
+          <div class="mybuses">
+            <img class="bus_images" src="/css/images/buses/bus4.jpg" alt="Van Hool Bus" >
+          </div>
+      
+          <!-- Bus Image 3 -->
+          <div class="mybuses" >
+            <img class="bus_images" src="/css/images/buses/bus6.webp" alt="MCI Bus" >
+          </div>
+      
+          <!-- Bus Image 4 -->
+          <div class="mybuses">
+            <img class="bus_images" src="/css/images/buses/bus7.webp" alt="Private Bus" >
+          </div>
+      
+        </div>
+      </section>
+       
+      
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+
+<div style="color: white; padding: 20px;">
+  <h3>Contact Us</h3>
+  <p>Email: <a href="#" style="color: rgb(146, 146, 146);">travelagency@gmail.com</a></p>
+  <p>Phone: <a href="#" style="color: rgb(146, 146, 146);">+91 79232 00113 </a></p>
+  <p>Address: 123, Travel Street, Mangalore, Karnataka, India</p>
+</div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook logos"></i></a>
+                    <a href="#"><i class="fab fa-twitter logos"></i></a>
+                    <a href="#"><i class="fab fa-youtube logos"></i></a>
+                    <a href="#"><i class="fab fa-instagram logos"></i></a>
+                </div>
+                </div>
+                </div>
+                </div>
+                </footer>
+    
+            <!-- jQuery library -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<!-- Popper JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<!-- Latest compiled JavaScript -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script src="/css/script.js"></script>
+
+</body>
+</html>

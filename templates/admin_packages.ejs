@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	<link rel="stylesheet" href="/css/style2.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <title>packages</title>
+    <style>
+      
+      
+       .btn-primary{
+  float: right;
+  margin-right: 5%;
+   font-size: 14px; 
+   cursor: pointer;
+   height: 30px;
+ }
+    </style>
+    </head>
+    <body class="bg-light>
+      <a href="http://localhost:3000/admLogin"></a>
+      <% if (cancel) {%>
+        <script>
+          window.onload = function(){
+          alert("Cancel Ticket Successfully");
+    
+          if(window.history.replaceState){
+            const url = window.location.href.split('?')[0];
+            window.history.replaceState({}, document.title, url);
+          }
+          }
+        </script> 
+        <% } %>
+
+        
+       
+    
+    <div class="container mt-5" id="pack-booking">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 style="font-weight: bold;">Booked Package Details</h2>
+      <div>
+        <a href="http://localhost:3000/admLogin/647040c126e2691024495eb2#packages">
+            <button class="btn-primary">Back</button>
+            </a>
+  </div>
+  </div>
+      <div class="table-responsive">
+      <table class="table table-striped  table-bordered align-middle shadow-sm bg-white">
+        <thead class="table-dark">
+          <tr>
+            <th>Booking ID</th>
+            <th>User</th>
+            <th>Package</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Ticket</th>
+            <th>Amount</th>
+            <th>Screenshot</th>
+            <th>Trans id</th>
+            <th></th>
+            
+          </tr>
+        </thead>
+        <tbody id="bookingDetails">
+          <!-- Dynamically populate this section using JavaScript -->
+          <% if(package!=null) { %>
+            <% package.forEach(function(item){ %>
+            <tr>
+                <td class="text-break"><%= item._id %></td>
+                <td><%= item.email %></td>
+                <td><%= item.packname %></td>
+                <td><%= item.place %></td>
+                <td><%= item.date %></td>
+                <td><%= item.count %></td>
+                <td>₹<%= item.amount %></td>
+                <div >
+                  <td><img height="130px" src="/payments/<%= item.picture %>" alt="screenshot" class="img-thumbnali" style="max-width: 80px;" ></td>
+                  </div>
+                <td><%= item.trans %></td>
+                
+                <td><a href="/package/delete/<%= item._id %>"><button type="button" class="go-btn btn-danger">delete</button></a></td>
+            
+            </tr>
+            <% }) %>
+            <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </body>
+  </html>
